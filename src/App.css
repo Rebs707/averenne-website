@@ -2768,7 +2768,7 @@ p {
   font-size: clamp(42px, 4.5vw, 58px);
   line-height: 1.12;
   letter-spacing: -0.055em;
-  font-weight: 750;
+  font-weight: 800;
 }
 
 .page-hero > p,
