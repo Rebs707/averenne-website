@@ -2684,6 +2684,20 @@ h1, h2, h3, h4 {
   text-wrap: balance;
 }
 
+/* CONSISTENT HEADING HIERARCHY — shared across every route */
+h1 {
+  font-weight: 800;
+}
+
+h2 {
+  font-weight: 700;
+}
+
+h3,
+h4 {
+  font-weight: 600;
+}
+
 p {
   text-wrap: pretty;
 }
