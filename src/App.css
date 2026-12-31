@@ -2684,18 +2684,46 @@ h1, h2, h3, h4 {
   text-wrap: balance;
 }
 
+/* SHARED TYPOGRAPHY TOKENS */
+:root {
+  --av-font: "Inter", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --av-weight-regular: 400;
+  --av-weight-medium: 500;
+  --av-weight-semibold: 600;
+  --av-weight-bold: 700;
+  --av-weight-extrabold: 800;
+  --av-text-body: 14px;
+  --av-text-small: 13px;
+  --av-text-caption: 12px;
+  --av-heading-tight: -0.055em;
+}
+
 /* CONSISTENT HEADING HIERARCHY — shared across every route */
+body {
+  font-family: var(--av-font);
+  font-size: var(--av-text-body);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--av-font);
+  text-wrap: balance;
+}
+
 h1 {
-  font-weight: 800;
+  font-weight: var(--av-weight-extrabold);
 }
 
 h2 {
-  font-weight: 700;
+  font-weight: var(--av-weight-bold);
 }
 
 h3,
 h4 {
-  font-weight: 600;
+  font-weight: var(--av-weight-semibold);
 }
 
 p {
@@ -3159,7 +3187,7 @@ button:focus-visible {
   }
 
   .reference-hero-copy h1 {
-    font-size: clamp(42px, 10vw, 56px);
+    font-size: clamp(40px, 10vw, 54px);
   }
 
   .reference-capabilities {
@@ -3211,7 +3239,7 @@ button:focus-visible {
   }
 
   .about-hero-copy h1 {
-    font-size: clamp(46px, 11vw, 62px);
+    font-size: clamp(40px, 10vw, 54px);
   }
 
   .about-domains {
@@ -3242,8 +3270,12 @@ button:focus-visible {
 }
 
 @media (max-width: 390px) {
-  .reference-hero-copy h1 {
-    font-size: 41px;
+  .reference-hero-copy h1,
+  .page-hero h1,
+  .product-hero h1,
+  .contact-hero h1,
+  .about-hero-copy h1 {
+    font-size: 40px;
   }
 
   .brand-name {
