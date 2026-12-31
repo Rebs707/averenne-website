@@ -869,18 +869,48 @@ function App() {
   const location = useLocation()
 
   useEffect(() => {
-    const titles: Record<string, string> = {
-      '/': 'Averenne | Building Intelligent Technology',
-      '/products': 'Products | Averenne',
-      '/products/engineering-intelligence':
-        'Engineering Intelligence | Averenne',
-      '/solutions': 'Solutions | Averenne',
-      '/about': 'About Averenne | Our Vision and Mission',
-      '/contact': 'Contact Averenne',
+    const pageMetadata: Record<string, { title: string; description: string }> = {
+      '/': {
+        title: 'Averenne | Building Intelligent Technology',
+        description: 'Averenne builds intelligent technology across cloud engineering, artificial intelligence and software intelligence.',
+      },
+      '/products': {
+        title: 'Products | Averenne',
+        description: 'Explore Averenne\'s intelligent technology products, designed to solve meaningful problems across engineering and digital operations.',
+      },
+      '/products/engineering-intelligence': {
+        title: 'Engineering Intelligence | Averenne',
+        description: 'Discover Averenne Engineering Intelligence, a platform for cloud and DevOps teams seeking clearer operational understanding and engineering insights.',
+      },
+      '/solutions': {
+        title: 'Solutions | Averenne',
+        description: 'Explore Averenne\'s technology solutions across cloud transformation, engineering operations, intelligent workflows and data platforms.',
+      },
+      '/about': {
+        title: 'About Averenne | Our Vision and Mission',
+        description: 'Learn about Averenne, an independent technology company building at the intersection of cloud engineering, artificial intelligence and software.',
+      },
+      '/contact': {
+        title: 'Contact Averenne',
+        description: 'Connect with Averenne to discuss intelligent technology, engineering initiatives, products and collaboration opportunities.',
+      },
     }
 
-    document.title =
-      titles[location.pathname] || 'Averenne | Building Intelligent Technology'
+    const metadata = pageMetadata[location.pathname] || {
+      title: 'Averenne | Building Intelligent Technology',
+      description: 'Averenne builds intelligent technology across cloud engineering, artificial intelligence and software intelligence.',
+    }
+
+    document.title = metadata.title
+
+    const updateMeta = (selector: string, content: string) => {
+      const element = document.querySelector<HTMLMetaElement>(selector)
+      if (element) element.content = content
+    }
+
+    updateMeta('meta[name="description"]', metadata.description)
+    updateMeta('meta[property="og:title"]', metadata.title)
+    updateMeta('meta[property="og:description"]', metadata.description)
 
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [location.pathname])
